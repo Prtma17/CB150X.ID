@@ -807,6 +807,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <select id="member-logs-filter" aria-label="Filter jenis aktivitas" class="px-3 py-1.5 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant font-mono text-label-sm text-dark-on-surface focus:border-brand-crimson focus:ring-0">
                 <option value="all">Semua Aktivitas</option>
                 <option value="TAMBAH">Tambah Member</option>
+                <option value="EDIT">Edit Member</option>
                 <option value="HAPUS">Hapus Member</option>
                 <option value="AKSES">Akses &amp; PIN</option>
               </select>
@@ -866,6 +867,77 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </section>
   </main>
+
+  <!-- Modal Edit Data Member (Khusus Admin Nasional) -->
+  <div id="member-edit-modal" role="dialog" aria-modal="true" aria-labelledby="member-edit-title" hidden class="fixed inset-0 z-[95] bg-dark-surface/90 overflow-y-auto p-gutter-md lg:p-gutter-xl flex items-center justify-center">
+    <div class="bg-dark-surface-container border border-dark-outline-variant rounded-md max-w-lg w-full p-gutter-md lg:p-gutter-lg shadow-2xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-2 border-b border-dark-outline-variant pb-gutter-sm">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-title-lg text-brand-crimson" aria-hidden="true">edit_square</span>
+          <h2 id="member-edit-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface uppercase">Edit Data Member</h2>
+        </div>
+        <button id="member-edit-close-btn" type="button" aria-label="Tutup modal edit" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface uppercase">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">close</span>
+          <span>Tutup</span>
+        </button>
+      </div>
+
+      <form id="member-edit-form" class="flex flex-col gap-gutter-sm">
+        <div class="flex flex-col gap-1">
+          <label for="edit-member-nra" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant uppercase">Nomor NRA</label>
+          <input id="edit-member-nra" type="text" required class="w-full px-3 py-2 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-md text-dark-on-surface focus:border-brand-crimson focus:ring-0">
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="edit-member-name" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant uppercase">Nama Lengkap Member</label>
+          <input id="edit-member-name" type="text" required class="w-full px-3 py-2 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant font-body text-body-md text-dark-on-surface focus:border-brand-crimson focus:ring-0">
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="edit-member-chapter" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant uppercase">Asal Chapter</label>
+          <select id="edit-member-chapter" required class="w-full px-3 py-2 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant font-body text-body-md text-dark-on-surface focus:border-brand-crimson focus:ring-0">
+            <option value="__manual__">+ Isi Manual Nama Chapter...</option>
+            <option value="Chapter Jakarta">Chapter Jakarta</option>
+            <option value="Chapter Bekasi">Chapter Bekasi</option>
+            <option value="Chapter Banten">Chapter Banten</option>
+            <option value="Chapter Bogor">Chapter Bogor</option>
+            <option value="Chapter Depok">Chapter Depok</option>
+            <option value="Chapter Tangerang">Chapter Tangerang</option>
+            <option value="Chapter Bandung">Chapter Bandung</option>
+            <option value="Chapter Semarang">Chapter Semarang</option>
+            <option value="Chapter Yogyakarta">Chapter Yogyakarta</option>
+            <option value="Chapter Surabaya">Chapter Surabaya</option>
+            <option value="Chapter Malang">Chapter Malang</option>
+            <option value="Chapter Bali">Chapter Bali</option>
+            <option value="Chapter Medan">Chapter Medan</option>
+            <option value="Chapter Palembang">Chapter Palembang</option>
+            <option value="Chapter Makassar">Chapter Makassar</option>
+            <option value="Chapter Balikpapan">Chapter Balikpapan</option>
+          </select>
+          <div id="edit-member-chapter-manual-wrap" hidden class="mt-1">
+            <input id="edit-member-chapter-manual" type="text" placeholder="Ketik asal chapter (cth: Chapter Karawang)" class="w-full px-3 py-2 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-brand-crimson focus:ring-0">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="edit-member-status" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant uppercase">Status / Jabatan</label>
+          <select id="edit-member-status" class="w-full px-3 py-2 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant font-body text-body-md text-dark-on-surface focus:border-brand-crimson focus:ring-0">
+            <option value="Member Aktif">Member Aktif</option>
+            <option value="Pengurus Chapter">Pengurus Chapter</option>
+            <option value="Pengurus Nasional">Pengurus Nasional</option>
+            <option value="Life Member">Life Member</option>
+          </select>
+        </div>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-dark-outline-variant">
+          <button id="member-edit-cancel-btn" type="button" data-design-text-token="label-sm" class="px-4 py-2 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-sm text-dark-on-surface-variant hover:text-dark-on-surface uppercase">Batal</button>
+          <button type="submit" class="px-5 py-2 bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg -skew-x-12 hover:opacity-90">
+            <span data-design-text-token="label-lg" class="skew-x-12 inline-block uppercase">Simpan Perubahan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <footer class="bg-dark-surface-container-lowest border-t border-dark-outline-variant">
     <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-xl grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
@@ -1072,7 +1144,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             ? 'bg-dark-primary-container text-dark-on-primary-container'
             : item.action === 'TAMBAH'
               ? 'bg-dark-secondary-container text-dark-on-secondary-container'
-              : 'bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-variant';
+              : item.action === 'EDIT'
+                ? 'bg-dark-surface-container-high border border-brand-crimson text-dark-primary'
+                : 'bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-variant';
           const locHtml = item.location
             ? '<span data-design-text-token="label-sm" class="inline-flex items-center gap-1 font-mono text-label-sm text-dark-on-surface-variant">' +
                 '<span class="material-symbols-outlined text-label-lg text-brand-crimson" aria-hidden="true">location_on</span>' +
@@ -1126,6 +1200,124 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
+      const editModalEl = document.getElementById('member-edit-modal');
+      const editFormEl = document.getElementById('member-edit-form');
+      const editNraEl = document.getElementById('edit-member-nra');
+      const editNameEl = document.getElementById('edit-member-name');
+      const editChapterEl = document.getElementById('edit-member-chapter');
+      const editChapterManualWrap = document.getElementById('edit-member-chapter-manual-wrap');
+      const editChapterManualEl = document.getElementById('edit-member-chapter-manual');
+      const editStatusEl = document.getElementById('edit-member-status');
+      const editCloseBtn = document.getElementById('member-edit-close-btn');
+      const editCancelBtn = document.getElementById('member-edit-cancel-btn');
+      let editingMemberIndex = -1;
+
+      function syncEditManualChapter() {
+        if (!editChapterEl || !editChapterManualWrap || !editChapterManualEl) return;
+        const isManual = editChapterEl.value === '__manual__';
+        editChapterManualWrap.toggleAttribute('hidden', !isManual);
+        editChapterManualEl.required = isManual;
+        if (isManual) editChapterManualEl.focus();
+      }
+
+      if (editChapterEl) {
+        editChapterEl.addEventListener('change', syncEditManualChapter);
+      }
+
+      function openEditModal(idx) {
+        if (activeRole !== 'Admin Nasional' || !editModalEl) return;
+        const m = members[idx];
+        if (!m) return;
+        editingMemberIndex = idx;
+        if (editNraEl) editNraEl.value = m.nra || '';
+        if (editNameEl) editNameEl.value = m.name || '';
+        if (editStatusEl) {
+          const hasStatus = Array.from(editStatusEl.options).some((opt) => opt.value === m.status);
+          if (!hasStatus && m.status) {
+            const extraOpt = document.createElement('option');
+            extraOpt.value = m.status;
+            extraOpt.textContent = m.status;
+            editStatusEl.appendChild(extraOpt);
+          }
+          editStatusEl.value = m.status || 'Member Aktif';
+        }
+        if (editChapterEl) {
+          const hasChapter = Array.from(editChapterEl.options).some((opt) => opt.value === m.chapter);
+          if (hasChapter) {
+            editChapterEl.value = m.chapter;
+            if (editChapterManualWrap) editChapterManualWrap.setAttribute('hidden', '');
+            if (editChapterManualEl) {
+              editChapterManualEl.required = false;
+              editChapterManualEl.value = '';
+            }
+          } else {
+            editChapterEl.value = '__manual__';
+            if (editChapterManualWrap) editChapterManualWrap.removeAttribute('hidden');
+            if (editChapterManualEl) {
+              editChapterManualEl.required = true;
+              editChapterManualEl.value = m.chapter || '';
+            }
+          }
+        }
+        editModalEl.removeAttribute('hidden');
+        if (editNraEl) editNraEl.focus();
+      }
+
+      function closeEditModal() {
+        editingMemberIndex = -1;
+        if (editModalEl) editModalEl.setAttribute('hidden', '');
+      }
+
+      if (editCloseBtn) editCloseBtn.addEventListener('click', closeEditModal);
+      if (editCancelBtn) editCancelBtn.addEventListener('click', closeEditModal);
+      if (editModalEl) {
+        editModalEl.addEventListener('click', (e) => {
+          if (e.target === editModalEl) closeEditModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && editModalEl && !editModalEl.hasAttribute('hidden')) {
+          closeEditModal();
+        }
+      });
+
+      if (editFormEl) {
+        editFormEl.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (activeRole !== 'Admin Nasional' || editingMemberIndex < 0 || !members[editingMemberIndex]) return;
+          const prev = members[editingMemberIndex];
+          const nextNra = editNraEl ? editNraEl.value.trim() : prev.nra;
+          const nextName = editNameEl ? editNameEl.value.trim() : prev.name;
+          const selectedCh = editChapterEl ? editChapterEl.value : prev.chapter;
+          const nextChapter = selectedCh === '__manual__'
+            ? (editChapterManualEl ? editChapterManualEl.value.trim() : '')
+            : selectedCh;
+          const nextStatus = editStatusEl ? editStatusEl.value : prev.status;
+
+          if (!nextNra || !nextName || !nextChapter) return;
+
+          members[editingMemberIndex] = {
+            nra: nextNra,
+            name: nextName,
+            chapter: nextChapter,
+            status: nextStatus
+          };
+          safeSaveMembers(members);
+          renderDirectory();
+          addActivityLog(
+            'EDIT',
+            getActorLabel(),
+            'Mengubah data member: ' + prev.name + ' (' + prev.nra + ', ' + prev.chapter + ', ' + prev.status + ') → ' + nextName + ' (' + nextNra + ', ' + nextChapter + ', ' + nextStatus + ')'
+          );
+          if (deleteFeedbackEl && deleteFeedbackTextEl) {
+            deleteFeedbackTextEl.textContent = 'Data member ' + nextName + ' (' + nextNra + ') berhasil diperbarui.';
+            deleteFeedbackEl.removeAttribute('hidden');
+            setTimeout(() => { deleteFeedbackEl.setAttribute('hidden', ''); }, 4000);
+          }
+          closeEditModal();
+        });
+      }
+
       function handleDeleteClick(nra) {
         if (activeRole !== 'Admin Nasional') return;
         if (pendingDeleteNra !== nra) {
@@ -1149,8 +1341,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function renderDirectory() {
-        const canDelete = activeRole === 'Admin Nasional';
-        if (actionColTh) actionColTh.toggleAttribute('hidden', !canDelete);
+        const canManage = activeRole === 'Admin Nasional';
+        if (actionColTh) actionColTh.toggleAttribute('hidden', !canManage);
 
         const q = (localSearch && localSearch.value ? localSearch.value : '').trim().toLowerCase();
         const ch = chapterFilter ? chapterFilter.value : 'all';
@@ -1166,14 +1358,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         if (tableBody) {
           tableBody.innerHTML = filtered.map((m) => {
+            const actualIdx = members.indexOf(m);
             const isConfirm = pendingDeleteNra === m.nra;
-            const actionCell = canDelete
+            const actionCell = canManage
               ? `<td class="px-gutter-md py-3 text-right whitespace-nowrap">
-                  <button type="button" data-delete-nra="${escapeHtml(m.nra)}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm font-mono text-label-sm uppercase transition-colors ${isConfirm ? 'bg-dark-primary-container text-dark-on-primary-container' : 'bg-dark-surface-container-high border border-dark-outline-variant text-dark-primary hover:border-brand-crimson'}">
-                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">${isConfirm ? 'check' : 'delete'}</span>
-                    <span>${isConfirm ? 'Yakin Hapus?' : 'Hapus'}</span>
-                  </button>
-                  ${isConfirm ? `<button type="button" data-cancel-delete="1" class="ml-1 px-2 py-1 rounded-sm bg-dark-surface-container border border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant uppercase">Batal</button>` : ''}
+                  <div class="inline-flex items-center justify-end gap-1.5">
+                    <button type="button" data-edit-idx="${actualIdx}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant font-mono text-label-sm text-dark-on-surface hover:border-brand-crimson uppercase transition-colors">
+                      <span class="material-symbols-outlined text-label-lg" aria-hidden="true">edit</span>
+                      <span>Edit</span>
+                    </button>
+                    <button type="button" data-delete-nra="${escapeHtml(m.nra)}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm font-mono text-label-sm uppercase transition-colors ${isConfirm ? 'bg-dark-primary-container text-dark-on-primary-container' : 'bg-dark-surface-container-high border border-dark-outline-variant text-dark-primary hover:border-brand-crimson'}">
+                      <span class="material-symbols-outlined text-label-lg" aria-hidden="true">${isConfirm ? 'check' : 'delete'}</span>
+                      <span>${isConfirm ? 'Yakin Hapus?' : 'Hapus'}</span>
+                    </button>
+                    ${isConfirm ? `<button type="button" data-cancel-delete="1" class="px-2 py-1 rounded-sm bg-dark-surface-container border border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant uppercase">Batal</button>` : ''}
+                  </div>
                 </td>`
               : '';
             return `
@@ -1192,9 +1391,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         if (mobileCards) {
           mobileCards.innerHTML = filtered.map((m) => {
+            const actualIdx = members.indexOf(m);
             const isConfirm = pendingDeleteNra === m.nra;
-            const mobileAction = canDelete
+            const mobileAction = canManage
               ? `<div class="pt-2 mt-1 border-t border-dark-outline-variant flex items-center justify-end gap-2">
+                  <button type="button" data-edit-idx="${actualIdx}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant font-mono text-label-sm text-dark-on-surface hover:border-brand-crimson uppercase">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">edit</span>
+                    <span>Edit</span>
+                  </button>
                   ${isConfirm ? `<button type="button" data-cancel-delete="1" class="px-2.5 py-1 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant uppercase">Batal</button>` : ''}
                   <button type="button" data-delete-nra="${escapeHtml(m.nra)}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm font-mono text-label-sm uppercase ${isConfirm ? 'bg-dark-primary-container text-dark-on-primary-container' : 'bg-dark-surface-container-high border border-dark-outline-variant text-dark-primary'}">
                     <span class="material-symbols-outlined text-label-lg" aria-hidden="true">${isConfirm ? 'check' : 'delete'}</span>
@@ -1216,7 +1420,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }).join('');
         }
 
-        if (canDelete) {
+        if (canManage) {
+          document.querySelectorAll('[data-edit-idx]').forEach((editBtn) => {
+            editBtn.addEventListener('click', () => {
+              const idx = Number(editBtn.getAttribute('data-edit-idx'));
+              if (!Number.isNaN(idx)) openEditModal(idx);
+            });
+          });
           document.querySelectorAll('[data-delete-nra]').forEach((delBtn) => {
             delBtn.addEventListener('click', () => {
               handleDeleteClick(delBtn.getAttribute('data-delete-nra'));
