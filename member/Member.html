@@ -617,6 +617,36 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </select>
                 </div>
                 <div class="flex flex-col gap-1">
+                  <label for="auth-actor-name" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant uppercase">Nama / NRA Pengelola</label>
+                  <input id="auth-actor-name" type="text" placeholder="Contoh: Budi Santoso (021-045)" class="w-full px-3 py-1.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-brand-crimson focus:ring-0">
+                </div>
+                <div id="auth-actor-chapter-wrap" hidden class="flex flex-col gap-1">
+                  <label for="auth-actor-chapter" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant uppercase">Chapter yang Dikelola *</label>
+                  <select id="auth-actor-chapter" class="w-full px-3 py-1.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant font-body text-body-md text-dark-on-surface focus:border-brand-crimson focus:ring-0">
+                    <option value>Pilih Chapter Asal Ketua...</option>
+                    <option value="__manual__">+ Isi Manual Nama Chapter...</option>
+                    <option value="Chapter Jakarta">Chapter Jakarta</option>
+                    <option value="Chapter Bekasi">Chapter Bekasi</option>
+                    <option value="Chapter Banten">Chapter Banten</option>
+                    <option value="Chapter Bogor">Chapter Bogor</option>
+                    <option value="Chapter Depok">Chapter Depok</option>
+                    <option value="Chapter Tangerang">Chapter Tangerang</option>
+                    <option value="Chapter Bandung">Chapter Bandung</option>
+                    <option value="Chapter Semarang">Chapter Semarang</option>
+                    <option value="Chapter Yogyakarta">Chapter Yogyakarta</option>
+                    <option value="Chapter Surabaya">Chapter Surabaya</option>
+                    <option value="Chapter Malang">Chapter Malang</option>
+                    <option value="Chapter Bali">Chapter Bali</option>
+                    <option value="Chapter Medan">Chapter Medan</option>
+                    <option value="Chapter Palembang">Chapter Palembang</option>
+                    <option value="Chapter Makassar">Chapter Makassar</option>
+                    <option value="Chapter Balikpapan">Chapter Balikpapan</option>
+                  </select>
+                  <div id="auth-actor-chapter-manual-wrap" hidden class="mt-1">
+                    <input id="auth-actor-chapter-manual" type="text" placeholder="Ketik nama chapter (cth: Chapter Karawang)" class="w-full px-3 py-1.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-brand-crimson focus:ring-0">
+                  </div>
+                </div>
+                <div class="flex flex-col gap-1">
                   <label for="auth-pin-input" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant uppercase">Kode Akses / PIN</label>
                   <div class="flex items-center gap-gutter-xs">
                     <input id="auth-pin-input" type="password" placeholder="Masukkan kode akses / PIN" class="flex-1 min-w-0 px-3 py-1.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant font-mono text-mono-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-brand-crimson focus:ring-0">
@@ -624,9 +654,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   </div>
                 </div>
               </div>
-              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">Kode akses diberikan secara manual oleh Admin Pusat.</span>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">Kode akses diberikan secara manual oleh Admin Pusat.</span>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input id="auth-gps-checkbox" type="checkbox" class="rounded-sm bg-dark-surface-container border-dark-outline-variant text-brand-crimson focus:ring-0">
+                  <span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">Catat lokasi GPS perangkat di log</span>
+                </label>
+              </div>
               <div id="auth-error-msg" hidden class="p-2 rounded-sm bg-dark-surface-container border border-dark-error text-dark-error font-body text-body-md">
-                Kode akses salah. Hanya Admin atau Ketua Chapter yang diizinkan.
+                Kode akses salah atau identitas pengelola belum lengkap.
               </div>
             </div>
 
@@ -753,6 +789,80 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Data member atau nomor NRA yang dicari belum ditemukan.</p>
           </div>
         </section>
+
+        <!-- Logs Aktifitas (Khusus Admin Nasional) -->
+        <section id="member-activity-logs-section" hidden class="w-full bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm border-b border-dark-outline-variant pb-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-brand-crimson" aria-hidden="true">history</span>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface uppercase">Logs Aktifitas Member</h2>
+                  <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm bg-dark-primary-container text-dark-on-primary-container font-mono text-label-sm uppercase">Khusus Admin Nasional</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Pantau seluruh riwayat penambahan, penghapusan, dan akses verifikasi admin/ketua.</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <select id="member-logs-filter" aria-label="Filter jenis aktivitas" class="px-3 py-1.5 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant font-mono text-label-sm text-dark-on-surface focus:border-brand-crimson focus:ring-0">
+                <option value="all">Semua Aktivitas</option>
+                <option value="TAMBAH">Tambah Member</option>
+                <option value="HAPUS">Hapus Member</option>
+                <option value="AKSES">Akses &amp; PIN</option>
+              </select>
+              <button id="member-logs-clear-btn" type="button" data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant hover:border-brand-crimson hover:text-dark-on-surface uppercase">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">delete_sweep</span>
+                <span>Bersihkan Log</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="member-logs-list" class="flex flex-col divide-y divide-dark-outline-variant bg-dark-surface-container-low border border-dark-outline-variant rounded-sm overflow-hidden"></div>
+
+          <div id="member-logs-empty" hidden class="py-gutter-lg text-center font-body text-body-md text-dark-on-surface-variant">
+            Belum ada catatan aktivitas yang sesuai dengan filter.
+          </div>
+
+          <!-- Kelola Daftar Pengelola Terverifikasi (Khusus Admin Nasional) -->
+          <div id="verified-managers-panel" class="border-t border-dark-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-title-lg text-brand-crimson" aria-hidden="true">verified_user</span>
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface uppercase">Pengelola Terverifikasi</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Hanya nama &amp; NRA yang terdaftar di bawah yang diizinkan masuk sebagai Admin atau Ketua Chapter.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-xs items-end bg-dark-surface-container-low border border-dark-outline-variant rounded-sm p-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <label for="vm-name" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant uppercase">Nama Lengkap</label>
+                <input id="vm-name" type="text" placeholder="cth: Budi Santoso" class="w-full px-2.5 py-1.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-brand-crimson focus:ring-0">
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="vm-nra" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant uppercase">NRA</label>
+                <input id="vm-nra" type="text" placeholder="cth: 021-045" class="w-full px-2.5 py-1.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant font-mono text-mono-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-brand-crimson focus:ring-0">
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="vm-role" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant uppercase">Peran</label>
+                <select id="vm-role" class="w-full px-2.5 py-1.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant font-body text-body-md text-dark-on-surface focus:border-brand-crimson focus:ring-0">
+                  <option value="Ketua Chapter">Ketua Chapter</option>
+                  <option value="Admin Nasional">Admin Nasional</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="vm-chapter" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant uppercase">Chapter</label>
+                <input id="vm-chapter" type="text" placeholder="cth: Chapter Banten" class="w-full px-2.5 py-1.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-brand-crimson focus:ring-0">
+              </div>
+              <button id="vm-add-btn" type="button" data-design-text-token="label-sm" class="px-3 py-2 rounded-sm bg-dark-primary-container text-dark-on-primary-container font-label text-label-sm uppercase hover:opacity-90">
+                + Daftarkan
+              </button>
+            </div>
+
+            <div id="verified-managers-list" class="flex flex-col divide-y divide-dark-outline-variant bg-dark-surface-container-low border border-dark-outline-variant rounded-sm overflow-hidden"></div>
+          </div>
+        </section>
       </div>
     </section>
   </main>
@@ -877,6 +987,145 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const deleteFeedbackEl = document.getElementById('member-delete-feedback');
       const deleteFeedbackTextEl = document.getElementById('member-delete-feedback-text');
 
+      const LOGS_STORAGE_KEY = 'cb150x_member_logs';
+      const logsSection = document.getElementById('member-activity-logs-section');
+      const logsListEl = document.getElementById('member-logs-list');
+      const logsEmptyEl = document.getElementById('member-logs-empty');
+      const logsFilterEl = document.getElementById('member-logs-filter');
+      const logsClearBtn = document.getElementById('member-logs-clear-btn');
+
+      function formatLogTime(ts) {
+        try {
+          const d = new Date(ts || Date.now());
+          const pad = (n) => String(n).padStart(2, '0');
+          return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+        } catch (e) {
+          return '-';
+        }
+      }
+
+      function safeGetLogs() {
+        try {
+          const raw = localStorage.getItem(LOGS_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (e) {}
+        return [{
+          ts: Date.now(),
+          action: 'AKSES',
+          actor: 'Sistem',
+          detail: 'Direktori Member CB150X ADV.ID aktif — Data awal: Teguh Pratama (021-030) · Chapter Banten.'
+        }];
+      }
+
+      function safeSaveLogs(list) {
+        try {
+          localStorage.setItem(LOGS_STORAGE_KEY, JSON.stringify(list.slice(0, 100)));
+        } catch (e) {}
+      }
+
+      let activityLogs = safeGetLogs();
+
+      let activeActorName = '';
+      let activeActorChapter = '';
+      let activeLoginLocation = '';
+
+      function getDeviceTimezoneLabel() {
+        const ua = navigator.userAgent || '';
+        const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+        const device = /Android/i.test(ua) ? 'Mobile (Android)'
+          : /iPhone|iPad|iPod/i.test(ua) ? 'Mobile (iOS)'
+          : isMobile ? 'Mobile'
+          : /Windows/i.test(ua) ? 'Desktop (Windows)'
+          : /Mac/i.test(ua) ? 'Desktop (Mac)'
+          : 'Desktop';
+        let tz = 'WIB';
+        try {
+          const tzName = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+          const offsetMin = -new Date().getTimezoneOffset();
+          const zoneCode = offsetMin === 420 ? 'WIB' : offsetMin === 480 ? 'WITA' : offsetMin === 540 ? 'WIT' : 'UTC+' + (offsetMin / 60);
+          tz = tzName ? zoneCode + ' (' + tzName + ')' : zoneCode;
+        } catch (e) {}
+        return device + ' · ' + tz;
+      }
+
+      function getActorLabel(roleOverride, nameOverride, chapterOverride) {
+        const role = roleOverride || activeRole || 'Sistem';
+        const name = nameOverride !== undefined ? nameOverride : activeActorName;
+        const ch = chapterOverride !== undefined ? chapterOverride : activeActorChapter;
+        const parts = [role];
+        if (ch) parts.push(ch);
+        if (name) parts.push(name);
+        return parts.join(' · ');
+      }
+
+      function renderActivityLogs() {
+        if (!logsListEl || activeRole !== 'Admin Nasional') return;
+        const filterVal = logsFilterEl ? logsFilterEl.value : 'all';
+        const filtered = activityLogs.filter((item) => filterVal === 'all' || item.action === filterVal);
+        if (logsEmptyEl) logsEmptyEl.toggleAttribute('hidden', filtered.length > 0);
+        logsListEl.toggleAttribute('hidden', filtered.length === 0);
+        logsListEl.innerHTML = filtered.map((item) => {
+          const badgeCls = item.action === 'HAPUS'
+            ? 'bg-dark-primary-container text-dark-on-primary-container'
+            : item.action === 'TAMBAH'
+              ? 'bg-dark-secondary-container text-dark-on-secondary-container'
+              : 'bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface-variant';
+          const locHtml = item.location
+            ? '<span data-design-text-token="label-sm" class="inline-flex items-center gap-1 font-mono text-label-sm text-dark-on-surface-variant">' +
+                '<span class="material-symbols-outlined text-label-lg text-brand-crimson" aria-hidden="true">location_on</span>' +
+                '<span>' + escapeHtml(item.location) + '</span>' +
+              '</span>'
+            : '';
+          return '<div class="px-gutter-md py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">' +
+            '<div class="flex flex-col gap-1 min-w-0">' +
+              '<div class="flex flex-wrap items-center gap-2">' +
+                '<span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm font-mono text-label-sm uppercase ' + badgeCls + '">' + escapeHtml(item.action) + '</span>' +
+                '<span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-primary uppercase">' + escapeHtml(item.actor) + '</span>' +
+              '</div>' +
+              '<p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty">' + escapeHtml(item.detail) + '</p>' +
+              locHtml +
+            '</div>' +
+            '<span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant tabular-nums shrink-0">' + escapeHtml(formatLogTime(item.ts)) + '</span>' +
+          '</div>';
+        }).join('');
+      }
+
+      function addActivityLog(action, actor, detail, locationOverride) {
+        const entry = {
+          ts: Date.now(),
+          action: action || 'AKSES',
+          actor: actor || 'Sistem',
+          detail: detail || '',
+          location: locationOverride || activeLoginLocation || getDeviceTimezoneLabel()
+        };
+        activityLogs.unshift(entry);
+        activityLogs = activityLogs.slice(0, 100);
+        safeSaveLogs(activityLogs);
+        renderActivityLogs();
+        return entry;
+      }
+
+      if (logsFilterEl) {
+        logsFilterEl.addEventListener('change', renderActivityLogs);
+      }
+      if (logsClearBtn) {
+        logsClearBtn.addEventListener('click', () => {
+          if (activeRole !== 'Admin Nasional') return;
+          activityLogs = [{
+            ts: Date.now(),
+            action: 'AKSES',
+            actor: getActorLabel(),
+            detail: 'Riwayat log aktivitas dibersihkan oleh Admin Nasional.',
+            location: activeLoginLocation || getDeviceTimezoneLabel()
+          }];
+          safeSaveLogs(activityLogs);
+          renderActivityLogs();
+        });
+      }
+
       function handleDeleteClick(nra) {
         if (activeRole !== 'Admin Nasional') return;
         if (pendingDeleteNra !== nra) {
@@ -889,6 +1138,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         pendingDeleteNra = null;
         safeSaveMembers(members);
         renderDirectory();
+        if (target) {
+          addActivityLog('HAPUS', getActorLabel(), 'Menghapus member: ' + target.name + ' (' + target.nra + ') · ' + target.chapter);
+        }
         if (deleteFeedbackEl && deleteFeedbackTextEl && target) {
           deleteFeedbackTextEl.textContent = 'Member ' + target.name + ' (' + target.nra + ') telah dihapus dari direktori.';
           deleteFeedbackEl.removeAttribute('hidden');
@@ -1101,16 +1353,162 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         chapterSelectEl.addEventListener('change', syncManualChapterField);
       }
 
+      const authActorNameInput = document.getElementById('auth-actor-name');
+      const authActorChapterWrap = document.getElementById('auth-actor-chapter-wrap');
+      const authActorChapterSelect = document.getElementById('auth-actor-chapter');
+      const authActorChapterManualWrap = document.getElementById('auth-actor-chapter-manual-wrap');
+      const authActorChapterManualInput = document.getElementById('auth-actor-chapter-manual');
+      const authGpsCheckbox = document.getElementById('auth-gps-checkbox');
+
+      function syncAuthRoleFields() {
+        const isKetua = authRoleSelect && authRoleSelect.value === 'Ketua Chapter';
+        if (authActorChapterWrap) authActorChapterWrap.toggleAttribute('hidden', !isKetua);
+        if (!isKetua && authActorChapterManualWrap) authActorChapterManualWrap.setAttribute('hidden', '');
+      }
+      function syncAuthChapterManual() {
+        if (!authActorChapterSelect || !authActorChapterManualWrap || !authActorChapterManualInput) return;
+        const isManual = authActorChapterSelect.value === '__manual__';
+        authActorChapterManualWrap.toggleAttribute('hidden', !isManual);
+        if (isManual) {
+          authActorChapterManualInput.focus();
+        } else {
+          authActorChapterManualInput.value = '';
+        }
+      }
+      if (authRoleSelect) authRoleSelect.addEventListener('change', syncAuthRoleFields);
+      if (authActorChapterSelect) authActorChapterSelect.addEventListener('change', syncAuthChapterManual);
+      syncAuthRoleFields();
+
+      const VERIFIED_MANAGERS_KEY = 'cb150x_verified_managers';
+      const DEFAULT_VERIFIED_MANAGERS = [
+        { name: 'Andi Akbar Maulana', nra: '001-001', role: 'Admin Nasional', chapter: 'Pusat / Nasional' },
+        { name: 'M. Abdul Ghofuur', nra: '001-002', role: 'Admin Nasional', chapter: 'Pusat / Nasional' },
+        { name: 'Teguh Pratama', nra: '021-030', role: 'Admin Nasional', chapter: 'Pusat / Nasional' },
+        { name: 'Teguh Pratama', nra: '021-030', role: 'Ketua Chapter', chapter: 'Chapter Banten' }
+      ];
+
+      function safeGetVerifiedManagers() {
+        try {
+          const raw = localStorage.getItem(VERIFIED_MANAGERS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length) return parsed;
+          }
+        } catch (e) {}
+        return DEFAULT_VERIFIED_MANAGERS.slice();
+      }
+      function safeSaveVerifiedManagers(list) {
+        try {
+          localStorage.setItem(VERIFIED_MANAGERS_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      let verifiedManagers = safeGetVerifiedManagers();
+      const vmListEl = document.getElementById('verified-managers-list');
+      const vmNameEl = document.getElementById('vm-name');
+      const vmNraEl = document.getElementById('vm-nra');
+      const vmRoleEl = document.getElementById('vm-role');
+      const vmChapterEl = document.getElementById('vm-chapter');
+      const vmAddBtn = document.getElementById('vm-add-btn');
+
+      function normalizeText(str) {
+        return String(str || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      }
+
+      function findVerifiedManager(role, inputName, inputChapter) {
+        const normInput = normalizeText(inputName);
+        if (!normInput) return null;
+        const normCh = normalizeText(inputChapter);
+        return verifiedManagers.find((m) => {
+          if (m.role !== role) return false;
+          const mName = normalizeText(m.name);
+          const mNra = normalizeText(m.nra);
+          const mFull = normalizeText(m.name + ' (' + m.nra + ')');
+          const nameMatched = normInput === mName || (mNra && normInput === mNra) || (mNra && normInput === mFull);
+          if (!nameMatched) return false;
+          if (role === 'Ketua Chapter') {
+            return normalizeText(m.chapter) === normCh;
+          }
+          return true;
+        }) || null;
+      }
+
+      function renderVerifiedManagers() {
+        if (!vmListEl || activeRole !== 'Admin Nasional') return;
+        const adminCount = verifiedManagers.filter((m) => m.role === 'Admin Nasional').length;
+        vmListEl.innerHTML = verifiedManagers.map((m, idx) => {
+          const canRemove = !(m.role === 'Admin Nasional' && adminCount <= 1);
+          const roleBadgeCls = m.role === 'Admin Nasional'
+            ? 'bg-dark-primary-container text-dark-on-primary-container'
+            : 'bg-dark-secondary-container text-dark-on-secondary-container';
+          return '<div class="px-gutter-md py-2.5 flex flex-wrap items-center justify-between gap-2">' +
+            '<div class="flex flex-wrap items-center gap-2 min-w-0">' +
+              '<span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-sm font-mono text-label-sm uppercase ' + roleBadgeCls + '">' + escapeHtml(m.role) + '</span>' +
+              '<span data-design-text-token="body-md" class="font-headline text-body-md text-dark-on-surface">' + escapeHtml(m.name) + '</span>' +
+              '<span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-primary tabular-nums">(' + escapeHtml(m.nra || '-') + ')</span>' +
+              '<span data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-on-surface-variant">· ' + escapeHtml(m.chapter) + '</span>' +
+            '</div>' +
+            (canRemove
+              ? '<button type="button" data-vm-remove="' + idx + '" class="px-2 py-1 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant font-mono text-label-sm text-dark-primary hover:border-brand-crimson uppercase">Cabut</button>'
+              : '') +
+          '</div>';
+        }).join('');
+
+        vmListEl.querySelectorAll('[data-vm-remove]').forEach((b) => {
+          b.addEventListener('click', () => {
+            if (activeRole !== 'Admin Nasional') return;
+            const i = Number(b.getAttribute('data-vm-remove'));
+            const target = verifiedManagers[i];
+            if (!target) return;
+            verifiedManagers.splice(i, 1);
+            safeSaveVerifiedManagers(verifiedManagers);
+            renderVerifiedManagers();
+            addActivityLog('AKSES', getActorLabel(), 'Mencabut akses pengelola: ' + target.name + ' (' + target.role + ' · ' + target.chapter + ').');
+          });
+        });
+      }
+
+      if (vmAddBtn) {
+        vmAddBtn.addEventListener('click', () => {
+          if (activeRole !== 'Admin Nasional') return;
+          const name = vmNameEl ? vmNameEl.value.trim() : '';
+          const nra = vmNraEl ? vmNraEl.value.trim() : '';
+          const role = vmRoleEl ? vmRoleEl.value : 'Ketua Chapter';
+          let chapter = vmChapterEl ? vmChapterEl.value.trim() : '';
+          if (role === 'Admin Nasional' && !chapter) chapter = 'Pusat / Nasional';
+          if (!name || !nra || !chapter) return;
+
+          verifiedManagers.push({ name, nra, role, chapter });
+          safeSaveVerifiedManagers(verifiedManagers);
+          renderVerifiedManagers();
+          addActivityLog('AKSES', getActorLabel(), 'Mendaftarkan pengelola terverifikasi: ' + name + ' (' + nra + ') · ' + role + ' · ' + chapter + '.');
+          if (vmNameEl) vmNameEl.value = '';
+          if (vmNraEl) vmNraEl.value = '';
+          if (vmChapterEl) vmChapterEl.value = '';
+        });
+      }
+
       try {
         const savedRole = sessionStorage.getItem('cb150x_member_admin_role');
-        if (savedRole && VALID_PINS[savedRole]) activeRole = savedRole;
+        if (savedRole && VALID_PINS[savedRole]) {
+          activeRole = savedRole;
+          const savedMetaRaw = sessionStorage.getItem('cb150x_member_admin_meta');
+          if (savedMetaRaw) {
+            const meta = JSON.parse(savedMetaRaw);
+            activeActorName = meta.name || '';
+            activeActorChapter = meta.chapter || '';
+            activeLoginLocation = meta.location || '';
+          }
+        }
       } catch (e) {}
 
       function applyAuthUI() {
         const unlocked = Boolean(activeRole);
+        const isNationalAdmin = activeRole === 'Admin Nasional';
         if (authGate) authGate.toggleAttribute('hidden', unlocked);
         if (authVerified) authVerified.toggleAttribute('hidden', !unlocked);
         if (authErrorMsg) authErrorMsg.setAttribute('hidden', '');
+        if (logsSection) logsSection.toggleAttribute('hidden', !isNationalAdmin);
         if (roleBadge) {
           roleBadge.textContent = unlocked ? activeRole : 'Terkunci';
           roleBadge.className = unlocked
@@ -1118,7 +1516,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             : 'px-2 py-0.5 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant font-mono text-label-sm text-dark-on-surface-variant uppercase';
         }
         if (verifiedText && unlocked) {
-          verifiedText.textContent = 'Terverifikasi sebagai ' + activeRole;
+          verifiedText.textContent = 'Terverifikasi: ' + getActorLabel();
         }
         formFields.forEach((el) => {
           el.disabled = !unlocked;
@@ -1132,19 +1530,87 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (submitLabel) submitLabel.textContent = unlocked ? 'Simpan Data Member' : 'Terkunci (Admin / Ketua)';
         pendingDeleteNra = null;
         renderDirectory();
+        if (isNationalAdmin) {
+          renderActivityLogs();
+          renderVerifiedManagers();
+        }
       }
 
       if (authUnlockBtn) {
         authUnlockBtn.addEventListener('click', () => {
           const role = authRoleSelect ? authRoleSelect.value : 'Admin Nasional';
           const pin = authPinInput ? authPinInput.value.trim().toUpperCase() : '';
-          if (VALID_PINS[role] && pin === VALID_PINS[role]) {
-            activeRole = role;
-            try { sessionStorage.setItem('cb150x_member_admin_role', role); } catch (e) {}
-            if (authPinInput) authPinInput.value = '';
-            applyAuthUI();
-          } else {
-            if (authErrorMsg) authErrorMsg.removeAttribute('hidden');
+          const actorName = authActorNameInput ? authActorNameInput.value.trim() : '';
+          let actorChapter = role === 'Admin Nasional' ? 'Pusat / Nasional' : (authActorChapterSelect ? authActorChapterSelect.value.trim() : '');
+          if (actorChapter === '__manual__') {
+            actorChapter = authActorChapterManualInput ? authActorChapterManualInput.value.trim() : '';
+          }
+
+          const baseLocation = getDeviceTimezoneLabel();
+
+          if (!actorName || (role === 'Ketua Chapter' && !actorChapter)) {
+            if (authErrorMsg) {
+              authErrorMsg.textContent = role === 'Ketua Chapter'
+                ? 'Wajib mengisi Nama/NRA terverifikasi dan Chapter yang dikelola.'
+                : 'Wajib mengisi Nama/NRA pengelola yang terverifikasi.';
+              authErrorMsg.removeAttribute('hidden');
+            }
+            return;
+          }
+
+          if (!VALID_PINS[role] || pin !== VALID_PINS[role]) {
+            addActivityLog('AKSES', getActorLabel(role, actorName, actorChapter || 'Tidak diisi'), 'Percobaan verifikasi PIN gagal.', baseLocation);
+            if (authErrorMsg) {
+              authErrorMsg.textContent = 'Kode akses / PIN salah.';
+              authErrorMsg.removeAttribute('hidden');
+            }
+            return;
+          }
+
+          const matchedManager = findVerifiedManager(role, actorName, actorChapter);
+          if (!matchedManager) {
+            addActivityLog('AKSES', getActorLabel(role, actorName, actorChapter || 'Tidak diisi'), 'Login ditolak — nama "' + actorName + '" tidak terdaftar sebagai ' + role + ' terverifikasi.', baseLocation);
+            if (authErrorMsg) {
+              authErrorMsg.textContent = role === 'Ketua Chapter'
+                ? 'Nama/NRA atau Chapter tidak terdaftar sebagai Ketua Chapter terverifikasi. Hubungi Admin Nasional.'
+                : 'Nama/NRA tidak terdaftar sebagai Admin Nasional terverifikasi.';
+              authErrorMsg.removeAttribute('hidden');
+            }
+            return;
+          }
+
+          activeRole = role;
+          activeActorName = matchedManager.name + (matchedManager.nra ? ' (' + matchedManager.nra + ')' : '');
+          activeActorChapter = matchedManager.chapter;
+          activeLoginLocation = baseLocation;
+          try {
+            sessionStorage.setItem('cb150x_member_admin_role', role);
+            sessionStorage.setItem('cb150x_member_admin_meta', JSON.stringify({
+              name: activeActorName,
+              chapter: activeActorChapter,
+              location: activeLoginLocation
+            }));
+          } catch (e) {}
+          if (authPinInput) authPinInput.value = '';
+
+          const logEntry = addActivityLog('AKSES', getActorLabel(), 'Verifikasi berhasil — masuk sebagai ' + getActorLabel() + '.', activeLoginLocation);
+          applyAuthUI();
+
+          if (authGpsCheckbox && authGpsCheckbox.checked && navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition((pos) => {
+              const coords = pos.coords.latitude.toFixed(4) + ', ' + pos.coords.longitude.toFixed(4);
+              activeLoginLocation = baseLocation + ' · GPS ' + coords;
+              logEntry.location = activeLoginLocation;
+              safeSaveLogs(activityLogs);
+              try {
+                sessionStorage.setItem('cb150x_member_admin_meta', JSON.stringify({
+                  name: activeActorName,
+                  chapter: activeActorChapter,
+                  location: activeLoginLocation
+                }));
+              } catch (e) {}
+              if (activeRole === 'Admin Nasional') renderActivityLogs();
+            }, () => {}, { timeout: 6000 });
           }
         });
       }
@@ -1160,8 +1626,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       if (authLockBtn) {
         authLockBtn.addEventListener('click', () => {
+          const prevLabel = getActorLabel();
+          const prevLoc = activeLoginLocation;
           activeRole = null;
-          try { sessionStorage.removeItem('cb150x_member_admin_role'); } catch (e) {}
+          activeActorName = '';
+          activeActorChapter = '';
+          activeLoginLocation = '';
+          try {
+            sessionStorage.removeItem('cb150x_member_admin_role');
+            sessionStorage.removeItem('cb150x_member_admin_meta');
+          } catch (e) {}
+          addActivityLog('AKSES', prevLabel, 'Sesi ' + prevLabel + ' dikunci.', prevLoc);
           applyAuthUI();
         });
       }
@@ -1192,6 +1667,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           members.unshift({ nra, name, chapter, status });
           safeSaveMembers(members);
           renderDirectory();
+          addActivityLog('TAMBAH', getActorLabel(), 'Menambahkan member baru: ' + name + ' (' + nra + ') · ' + chapter + ' · ' + status);
           form.reset();
           syncManualChapterField();
           if (feedback) {
